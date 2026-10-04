@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Abigail Sáenz &middot; Mis XV A&ntilde;os &middot; 12 Junio 2027</title>
-<meta name="description" content="Invitaci&oacute;n digital a los XV A&ntilde;os de Abigail S&aacute;enz &middot; 12 de Junio de 2027 &middot; El Paso, Texas">
-<meta property="og:title" content="XV A&ntilde;os de Abigail S&aacute;enz &middot; 12 Junio 2027">
+<title>Abigail Sáenz &middot; Mi Sweet 16 &middot; 12 Junio 2027</title>
+<meta name="description" content="Invitaci&oacute;n digital al Sweet 16 de Abigail S&aacute;enz &middot; 12 de Junio de 2027 &middot; El Paso, Texas">
+<meta property="og:title" content="Sweet 16 de Abigail S&aacute;enz &middot; 12 Junio 2027">
 <meta property="og:description" content="El honor de tu presencia &middot; El Paso, Texas &middot; 12 de Junio de 2027">
-<meta property="og:url" content="https://xv-abigail-saenz.vercel.app">
-<meta property="og:image" content="https://xv-abigail-saenz.vercel.app/og-image.jpg">
-<meta property="og:image:alt" content="XV A&ntilde;os Abigail S&aacute;enz">
+<meta property="og:url" content="https://sweet-16-abigail-saenz.vercel.app">
+<meta property="og:image" content="https://sweet-16-abigail-saenz.vercel.app/og-image.jpg">
+<meta property="og:image:alt" content="Sweet 16 Abigail S&aacute;enz">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -375,9 +375,15 @@ section > *{position:relative;z-index:1;}
 .dc-section{text-align:center;padding:64px 26px;}
 .dc-title{font-family:'Great Vibes',cursive;font-size:50px;color:var(--dark);text-align:center;line-height:1.05;margin-bottom:8px;}
 .dc-subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:16px;letter-spacing:5px;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:30px;}
-.dc-figures{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin:0 auto 14px;max-width:340px;}
+.dc-figures{display:flex;justify-content:center;align-items:center;gap:26px;margin:0 auto 18px;max-width:360px;}
 .dc-fig{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;flex:1;min-width:0;}
-.dc-fig img,.dc-fig svg{height:clamp(210px,54vw,268px);width:auto;max-width:100%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 10px 18px rgba(30,58,138,.20));}
+.dc-medal{display:flex;align-items:center;justify-content:center;
+  width:clamp(118px,33vw,152px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#ffffff 0%,#f6f9ff 62%,#e8eef9 100%);
+  border:1px solid rgba(212,175,55,.55);
+  box-shadow:0 12px 30px rgba(30,58,138,.16),inset 0 0 0 7px rgba(255,255,255,.9),inset 0 2px 10px rgba(30,58,138,.07);}
+.dc-medal svg{width:52%;height:52%;display:block;}
+.dc-figures{align-items:center;gap:26px;}
 .dc-fig-label{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--dark);}
 .dc-avoid{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:26px;}
 .dc-avoid-lbl{font-family:'Lato',sans-serif;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#7d6210;font-weight:700;}
@@ -648,23 +654,79 @@ footer .credit a{color:inherit;text-decoration:none;}
   position:relative;z-index:1;
 }
 .btn-ubic:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(30,58,138,.42);}
+
+/* ELYSIUM I18N — selector de idioma */
+#langScreen{
+  position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:34px;padding:32px;
+  background:linear-gradient(170deg,#f7f8fb 0%,#e8eef9 48%,#dfe8f6 100%);
+  opacity:0;transition:opacity .7s ease;
+}
+#langScreen.show{opacity:1;}
+#langScreen.gone{opacity:0;pointer-events:none;}
+.lang-mono{font-family:'Great Vibes',cursive;font-size:clamp(54px,17vw,76px);line-height:1;
+  color:var(--dark);text-shadow:0 2px 16px rgba(30,58,138,.18);}
+.lang-rule{width:132px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.lang-name{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
+  font-size:19px;letter-spacing:.16em;color:var(--dark);opacity:.9;text-align:center;}
+.lang-ask{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:16px;
+  letter-spacing:.2em;text-transform:uppercase;color:#7d6210;text-align:center;line-height:1.7;}
+.lang-opts{display:flex;flex-direction:column;gap:16px;width:100%;max-width:290px;}
+.lang-btn{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:19px 26px;min-height:60px;cursor:pointer;
+  font-family:'Cormorant Garamond',serif;font-weight:700;font-size:17px;
+  letter-spacing:.22em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(135deg,#1E3A8A 0%,#2f5fa8 55%,#1E3A8A 100%);
+  border:1px solid var(--gold);border-radius:50px;
+  box-shadow:0 8px 24px rgba(30,58,138,.28);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.lang-btn:hover,.lang-btn:focus-visible{transform:translateY(-2px);box-shadow:0 14px 32px rgba(30,58,138,.38);outline:none;}
+.lang-btn small{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
+  font-size:13px;letter-spacing:.08em;text-transform:none;opacity:.86;}
+/* cambiar de idioma despues, desde la propia invitacion */
+.lang-switch{
+  position:fixed;top:14px;right:14px;z-index:120;
+  display:none;align-items:center;gap:6px;padding:9px 15px;min-height:40px;cursor:pointer;
+  font-family:'Cormorant Garamond',serif;font-weight:700;font-size:13px;letter-spacing:.14em;
+  color:var(--dark);background:rgba(255,255,255,.86);border:1px solid rgba(212,175,55,.6);
+  border-radius:50px;box-shadow:0 4px 14px rgba(30,58,138,.14);backdrop-filter:blur(6px);
+}
+.lang-switch.show{display:flex;}
 </style>
 </head>
 <body>
 <div id="petals" aria-hidden="true"></div>
 
 <!-- ENVELOPE -->
+<div id="langScreen" role="dialog" aria-label="Elige el idioma / Choose your language">
+  <div class="lang-mono">AS</div>
+  <div class="lang-rule"></div>
+  <div class="lang-name">Abigail S&aacute;enz</div>
+  <div class="lang-ask">Elige tu idioma<br>Choose your language</div>
+  <div class="lang-opts">
+    <button class="lang-btn" type="button" data-lang="es">Espa&ntilde;ol <small>&middot; Spanish</small></button>
+    <button class="lang-btn" type="button" data-lang="en">English <small>&middot; Ingl&eacute;s</small></button>
+  </div>
+</div>
+<button class="lang-switch" id="langSwitch" type="button" aria-label="Cambiar idioma / Switch language">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/>
+  </svg>
+  <span id="langSwitchTxt">EN</span>
+</button>
 <div id="envelope-screen" role="button" aria-label="Toca para abrir tu invitacion">
   <img id="env-image" src="sobre.png" alt="Invitaci&oacute;n Abigail S&aacute;enz">
   <video id="env-video" src="apertura.mp4" playsinline webkit-playsinline muted preload="auto"></video>
-  <p class="envelope-hint" id="env-hint">Toca para abrir</p>
+  <p class="envelope-hint" id="env-hint" data-i18n="env.tap">Toca para abrir</p>
 </div>
 <div id="env-flash"></div>
 
 <!-- LOADER -->
 <div id="loader">
   <div class="ld-name" id="ldName"></div>
-  <div class="ld-tag" id="ldTag">Mis XV A&ntilde;os &middot; 12 Junio 2027</div>
+  <div class="ld-tag" id="ldTag" data-i18n="loader.tag">Mi Sweet 16 &middot; 12 Junio 2027</div>
 </div>
 
 <div class="wrap" style="visibility:hidden">
@@ -675,7 +737,7 @@ footer .credit a{color:inherit;text-decoration:none;}
     <div class="hero-veil"></div>
     <div class="hero-bottom">
 
-      <div class="hero-eyebrow" id="hEy">MIS XV A&Ntilde;OS</div>
+      <div class="hero-eyebrow" id="hEy" data-i18n="hero.eyebrow">MI SWEET 16</div>
 
       <div class="hero-frame" id="hFrame">
         <svg class="hero-frame-corner hero-frame-tl" viewBox="0 0 40 40" fill="none"><path d="M2 38 L2 2 L38 2" stroke="rgba(212,175,55,.65)" stroke-width="1" opacity=".8"/><circle cx="2" cy="2" r="2" fill="rgba(212,175,55,.55)"/></svg>
@@ -686,13 +748,13 @@ footer .credit a{color:inherit;text-decoration:none;}
 
       <h1 class="hero-name" id="hNm">Abigail S&aacute;enz</h1>
       <div class="hero-sub" id="hSb">
-        <span class="xv-num">XV</span>
-        <span class="xv-anos">A&ntilde;os</span>
+        <span class="xv-num" data-i18n="hero.num">Sweet</span>
+        <span class="xv-anos" data-i18n="hero.word">Diecis&eacute;is</span>
       </div>
 
       <div class="hero-date-line" id="hDate">
         <span class="hero-date-bar"></span>
-        <span class="hero-date-text">12 &middot; Junio &middot; 2027</span>
+        <span class="hero-date-text" data-i18n="hero.date">12 &middot; Junio &middot; 2027</span>
         <span class="hero-date-bar"></span>
       </div>
 
@@ -721,7 +783,7 @@ footer .credit a{color:inherit;text-decoration:none;}
   <div class="fecha-sec rv">
     <div class="fecha-line">
       <div class="fl-bar"></div>
-      <div class="fecha-txt">12 &middot; Junio &middot; MMXXVII</div>
+      <div class="fecha-txt" data-i18n="fecha.rom">12 &middot; Junio &middot; MMXXVII</div>
       <div class="fl-bar right"></div>
     </div>
   </div>
@@ -731,9 +793,9 @@ footer .credit a{color:inherit;text-decoration:none;}
     <div class="sec-veil"></div>
     <div class="sec-bg-botanica" style="background-image:url('tex-tinta-2.jpg');opacity:.20"></div>
     <div class="intro-wrap rv">
-      <p class="intro-text"><span class="intro-drop">H</span>ay sue&ntilde;os que la vida nos regala una sola vez.
+      <p class="intro-text" data-i18n-html="intro.text"><span class="intro-drop">H</span>ay sue&ntilde;os que la vida nos regala una sola vez.
         Con el coraz&oacute;n lleno de ilusi&oacute;n, el honor de tu presencia se solicita
-        para acompa&ntilde;ar a <strong>Abigail S&aacute;enz</strong> en la celebraci&oacute;n de sus quince a&ntilde;os
+        para acompa&ntilde;ar a <strong>Abigail S&aacute;enz</strong> en la celebraci&oacute;n de su Sweet 16
         &mdash; el inicio de un nuevo cap&iacute;tulo colmado de sue&ntilde;os y bendiciones.
         Tu presencia iluminar&aacute; esta noche tan especial.
       </p>
@@ -744,7 +806,7 @@ footer .credit a{color:inherit;text-decoration:none;}
   <section class="portrait-section rv sec-tex" id="sportrait">
     <div class="sec-veil"></div>
     <div class="sec-bg-botanica" style="background-image:url('tex-tinta-1.jpg');opacity:.18"></div>
-    <div class="eyebrow eyebrow-gold rv">La Festejada</div>
+    <div class="eyebrow eyebrow-gold rv" data-i18n="portrait.eyebrow">La Festejada</div>
     <div class="portrait-frame rv">
       <div class="portrait-ring"></div>
       <div class="portrait-ring2"></div>
@@ -773,10 +835,10 @@ footer .credit a{color:inherit;text-decoration:none;}
         <circle cx="10" cy="16" r="1.8" fill="#bcd2ec" opacity=".7"/>
         <circle cx="22" cy="6" r="2" fill="#4A7BB7" opacity=".5"/>
       </svg>
-      <div class="photo-empty photo-empty--portrait" role="img" aria-label="Espacio para la foto de la quinceanera"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Pr&oacute;ximamente</span></div>
+      <div class="photo-empty photo-empty--portrait" role="img" aria-label="Espacio para la foto de la quinceanera"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div>
     </div>
     <div class="portrait-name rv">Abigail S&aacute;enz</div>
-    <div class="portrait-tag rv">XV A&ntilde;os &middot; 2027</div>
+    <div class="portrait-tag rv" data-i18n="portrait.tag">Sweet 16 &middot; 2027</div>
     <div class="portrait-divider rv"></div>
   </section>
 
@@ -795,7 +857,7 @@ footer .credit a{color:inherit;text-decoration:none;}
 
   <!-- COUNTDOWN -->
   <section id="scd">
-    <h2 class="sec-title rv">Cuenta Regresiva</h2>
+    <h2 class="sec-title rv" data-i18n="cd.title">Cuenta Regresiva</h2>
     <div class="cd2-container">
       <div class="cd2-grid">
         <div class="cd2-unit cd2-rv">
@@ -805,7 +867,7 @@ footer .credit a{color:inherit;text-decoration:none;}
               <circle class="cd2-ring-glow" cx="60" cy="60" r="50" stroke="#4A7BB7" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" data-ring="d"/>
               <circle class="cd2-ring-progress" cx="60" cy="60" r="50" stroke="#4A7BB7" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" data-ring="d"/>
             </svg>
-            <div class="cd2-value"><div class="cd2-num" id="cdD">000</div><div class="cd2-lbl">D&iacute;as</div></div>
+            <div class="cd2-value"><div class="cd2-num" id="cdD">000</div><div class="cd2-lbl" data-i18n="cd.days">D&iacute;as</div></div>
           </div>
         </div>
         <div class="cd2-unit cd2-rv">
@@ -815,7 +877,7 @@ footer .credit a{color:inherit;text-decoration:none;}
               <circle class="cd2-ring-glow" cx="60" cy="60" r="50" stroke="#4A7BB7" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" data-ring="h"/>
               <circle class="cd2-ring-progress" cx="60" cy="60" r="50" stroke="#4A7BB7" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" data-ring="h"/>
             </svg>
-            <div class="cd2-value"><div class="cd2-num" id="cdH">00</div><div class="cd2-lbl">Horas</div></div>
+            <div class="cd2-value"><div class="cd2-num" id="cdH">00</div><div class="cd2-lbl" data-i18n="cd.hours">Horas</div></div>
           </div>
         </div>
         <div class="cd2-unit cd2-rv">
@@ -825,7 +887,7 @@ footer .credit a{color:inherit;text-decoration:none;}
               <circle class="cd2-ring-glow" cx="60" cy="60" r="50" stroke="#c9dcf2" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" data-ring="m"/>
               <circle class="cd2-ring-progress" cx="60" cy="60" r="50" stroke="#c9dcf2" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" data-ring="m"/>
             </svg>
-            <div class="cd2-value"><div class="cd2-num" id="cdM">00</div><div class="cd2-lbl">Minutos</div></div>
+            <div class="cd2-value"><div class="cd2-num" id="cdM">00</div><div class="cd2-lbl" data-i18n="cd.mins">Minutos</div></div>
           </div>
         </div>
         <div class="cd2-unit cd2-rv">
@@ -835,12 +897,12 @@ footer .credit a{color:inherit;text-decoration:none;}
               <circle class="cd2-ring-glow" cx="60" cy="60" r="50" stroke="#D4AF37" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" data-ring="s"/>
               <circle class="cd2-ring-progress" cx="60" cy="60" r="50" stroke="#D4AF37" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" data-ring="s"/>
             </svg>
-            <div class="cd2-value"><div class="cd2-num" id="cdS">00</div><div class="cd2-lbl">Segundos</div></div>
+            <div class="cd2-value"><div class="cd2-num" id="cdS">00</div><div class="cd2-lbl" data-i18n="cd.secs">Segundos</div></div>
           </div>
         </div>
       </div>
       <div class="cd2-quote">
-        <p>Cada segundo m&aacute;s cerca de esta noche tan especial</p>
+        <p data-i18n="cd.quote">Cada segundo m&aacute;s cerca de esta noche tan especial</p>
       </div>
     </div>
   </section>
@@ -860,10 +922,10 @@ footer .credit a{color:inherit;text-decoration:none;}
 
   <!-- CALENDAR -->
   <section class="rv cal-c" id="scal">
-    <div class="eyebrow">No lo olvides</div>
-    <h2 class="sec-title">Gu&aacute;rdalo</h2>
-    <p>Agrega el evento a tu calendario para no olvidarlo</p>
-    <a class="btn" id="gcalBtn" href="#" target="_blank">A&ntilde;adir a Google Calendar</a>
+    <div class="eyebrow" data-i18n="cal.eyebrow">No lo olvides</div>
+    <h2 class="sec-title" data-i18n="cal.title">Gu&aacute;rdalo</h2>
+    <p data-i18n="cal.text">Agrega el evento a tu calendario para no olvidarlo</p>
+    <a class="btn" id="gcalBtn" href="#" target="_blank" data-i18n="cal.btn">A&ntilde;adir a Google Calendar</a>
   </section>
 
   <div class="orn rv">
@@ -882,19 +944,19 @@ footer .credit a{color:inherit;text-decoration:none;}
   <!-- ITINERARIO — cards con el diseno de la seccion Ubicacion de xv-andrea-phi -->
   <section id="siti" class="sec-tex">
     <div class="sec-bg-botanica" style="background-image:url('tex-navy-oro.jpg');opacity:.20"></div>
-    <div class="eyebrow eyebrow-gold rv">Programa del D&iacute;a</div>
-    <h2 class="sec-title rv">Itinerario</h2>
+    <div class="eyebrow eyebrow-gold rv" data-i18n="iti.eyebrow">Programa del D&iacute;a</div>
+    <h2 class="sec-title rv" data-i18n="iti.title">Itinerario</h2>
     <div class="ubic-card rv">
         <svg class="mf-corner mf-tl" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
         <svg class="mf-corner mf-tr" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
         <svg class="mf-corner mf-bl" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
         <svg class="mf-corner mf-br" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
       <span class="ubic-icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="16" y="2" width="8" height="12" rx="1" fill="#1E3A8A" opacity="0.8"/><rect x="18" y="0" width="4" height="6" rx="1" fill="#D4AF37"/><path d="M4,16 L20,8 L36,16 L36,38 L4,38 Z" fill="none" stroke="#1E3A8A" stroke-width="1.5" opacity="0.65"/><rect x="14" y="24" width="12" height="14" rx="1" fill="#1E3A8A" opacity="0.32"/><rect x="8" y="18" width="8" height="8" rx="1" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.7"/><rect x="24" y="18" width="8" height="8" rx="1" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.7"/></svg></span>
-      <div class="ubic-tipo">Misa de Acci&oacute;n de Gracias</div>
+      <div class="ubic-tipo" data-i18n="iti.service">Servicio de Acci&oacute;n de Gracias</div>
       <div class="ubic-name">Christ the King Presbyterian Church</div>
       <div class="ubic-addr">1500 Resler Dr<br>El Paso, TX 79912</div>
       <div class="ubic-hora">3:00 p.m.</div>
-      <a class="btn-ubic" href="https://www.google.com/maps/search/?api=1&amp;query=Christ+the+King+Presbyterian+Church+1500+Resler+Dr+El+Paso+TX+79912" target="_blank" rel="noopener">C&oacute;mo Llegar</a>
+      <a class="btn-ubic" href="https://www.google.com/maps/search/?api=1&amp;query=Christ+the+King+Presbyterian+Church+1500+Resler+Dr+El+Paso+TX+79912" target="_blank" rel="noopener" data-i18n="iti.directions">C&oacute;mo Llegar</a>
     </div>
     <div class="ubic-card rv">
         <svg class="mf-corner mf-tl" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
@@ -902,11 +964,11 @@ footer .credit a{color:inherit;text-decoration:none;}
         <svg class="mf-corner mf-bl" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
         <svg class="mf-corner mf-br" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
       <span class="ubic-icon"><svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="2" y="12" width="36" height="26" rx="3" stroke="#1E3A8A" stroke-width="1.5" fill="none" opacity="0.6"/><path d="M2,12 L20,26 L38,12" stroke="#1E3A8A" stroke-width="1.5" fill="none" opacity="0.6"/><rect x="10" y="2" width="20" height="14" rx="2" stroke="#D4AF37" stroke-width="1.3" fill="rgba(30,58,138,0.07)"/><line x1="20" y1="2" x2="20" y2="16" stroke="#D4AF37" stroke-width="1.3" opacity="0.6"/><line x1="10" y1="9" x2="30" y2="9" stroke="#D4AF37" stroke-width="1" opacity="0.5"/></svg></span>
-      <div class="ubic-tipo">Recepci&oacute;n</div>
+      <div class="ubic-tipo" data-i18n="iti.reception">Recepci&oacute;n</div>
       <div class="ubic-name">Grace Gardens Event Center</div>
       <div class="ubic-addr">6701 Westside Dr<br>El Paso, TX 79932</div>
       <div class="ubic-hora">6:00 p.m.</div>
-      <a class="btn-ubic" href="https://www.google.com/maps/search/?api=1&amp;query=Grace+Gardens+Event+Center+6701+Westside+Dr+El+Paso+TX+79932" target="_blank" rel="noopener">C&oacute;mo Llegar</a>
+      <a class="btn-ubic" href="https://www.google.com/maps/search/?api=1&amp;query=Grace+Gardens+Event+Center+6701+Westside+Dr+El+Paso+TX+79932" target="_blank" rel="noopener" data-i18n="iti.directions">C&oacute;mo Llegar</a>
     </div>
     <div class="ubic-card rv">
         <svg class="mf-corner mf-tl" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
@@ -914,9 +976,9 @@ footer .credit a{color:inherit;text-decoration:none;}
         <svg class="mf-corner mf-bl" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
         <svg class="mf-corner mf-br" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
       <span class="ubic-icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1E3A8A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="11" r="4"/><circle cx="27" cy="9" r="4"/><path d="M15 16C15 16 10 21 12 31"/><path d="M15 16Q19 23 17 31"/><path d="M27 14C27 14 22 19 24 29"/><path d="M27 14Q31 21 29 29"/><path d="M17 21L25 18" stroke="#D4AF37"/><circle cx="21" cy="4" r="1" fill="#D4AF37" stroke="none"/></svg></span>
-      <div class="ubic-tipo">Vals</div>
+      <div class="ubic-tipo" data-i18n="iti.waltz">Vals</div>
       <div class="ubic-name">Grace Gardens Event Center</div>
-      <div class="ubic-addr">En el sal&oacute;n de recepci&oacute;n</div>
+      <div class="ubic-addr" data-i18n="iti.atvenue">En el sal&oacute;n de recepci&oacute;n</div>
       <div class="ubic-hora">7:00 p.m.</div>
     </div>
     <div class="ubic-card rv">
@@ -925,9 +987,9 @@ footer .credit a{color:inherit;text-decoration:none;}
         <svg class="mf-corner mf-bl" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
         <svg class="mf-corner mf-br" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
       <span class="ubic-icon"><svg width="42" height="42" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="13" fill="rgba(30,58,138,0.06)" stroke="#1E3A8A" stroke-width="1.5" opacity="0.68"/><circle cx="22" cy="22" r="9" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.6"/><path d="M8 6 L8 17 M5.5 6 L5.5 12 M10.5 6 L10.5 12 M8 17 L8 38" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/><path d="M36 6 C38 9 38 14 36 17 L36 38" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.7"/><path d="M36 6 C34 9 34 14 36 17" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="rgba(30,58,138,0.05)" opacity="0.7"/></svg></span>
-      <div class="ubic-tipo">Cena</div>
-      <div class="ubic-name">Servicio de Cena</div>
-      <div class="ubic-addr">En el sal&oacute;n de recepci&oacute;n</div>
+      <div class="ubic-tipo" data-i18n="iti.dinner">Cena</div>
+      <div class="ubic-name" data-i18n="iti.dinnerservice">Servicio de Cena</div>
+      <div class="ubic-addr" data-i18n="iti.atvenue">En el sal&oacute;n de recepci&oacute;n</div>
       <div class="ubic-hora">7:30 p.m.</div>
     </div>
     <div class="ubic-card rv">
@@ -936,9 +998,9 @@ footer .credit a{color:inherit;text-decoration:none;}
         <svg class="mf-corner mf-bl" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
         <svg class="mf-corner mf-br" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4,24 L4,4 L24,4" stroke="rgba(212,175,55,0.78)" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="4" r="2.8" fill="rgba(212,175,55,0.65)"/><path d="M10,4 Q10,10 4,10" stroke="rgba(212,175,55,0.45)" stroke-width="1" fill="none"/><circle cx="24" cy="4" r="1.6" fill="rgba(30,58,138,0.40)"/><circle cx="4" cy="24" r="1.6" fill="rgba(30,58,138,0.40)"/></svg>
       <span class="ubic-icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5L22.6 14.2H32L24.4 19.8L27 29L20 23.4L13 29L15.6 19.8L8 14.2H17.4Z" fill="#D4AF37" stroke="#D4AF37" opacity=".5"/><path d="M6 34Q13 28 20 34Q27 28 34 34" opacity=".45"/><circle cx="9" cy="9" r="1" fill="#D4AF37" stroke="none" opacity=".55"/><circle cx="31" cy="8" r="0.9" fill="#D4AF37" stroke="none" opacity=".55"/></svg></span>
-      <div class="ubic-tipo">&iexcl;A Bailar!</div>
-      <div class="ubic-name">Fiesta</div>
-      <div class="ubic-addr">En el sal&oacute;n de recepci&oacute;n</div>
+      <div class="ubic-tipo" data-i18n="iti.dance">&iexcl;A Bailar!</div>
+      <div class="ubic-name" data-i18n="iti.party">Fiesta</div>
+      <div class="ubic-addr" data-i18n="iti.atvenue">En el sal&oacute;n de recepci&oacute;n</div>
       <div class="ubic-hora">8:00 p.m.</div>
     </div>
   </section>
@@ -958,29 +1020,38 @@ footer .credit a{color:inherit;text-decoration:none;}
 
   <!-- DRESS CODE — ilustraciones regencia Bridgerton, sin cards -->
   <section class="dc-section rv" id="sdc">
-    <div class="eyebrow eyebrow-gold rv">Dress Code</div>
-    <h2 class="dc-title rv">Semi-formal</h2>
-    <div class="dc-subtitle rv">Elegante</div>
+    <div class="eyebrow eyebrow-gold rv" data-i18n="dc.eyebrow">Dress Code</div>
+    <h2 class="dc-title rv" data-i18n="dc.title">Semi-formal</h2>
+    <div class="dc-subtitle rv" data-i18n="dc.sub">Elegante</div>
 
     <div class="dc-figures rv">
-      <!-- CABALLERO — lámina de moda Regencia (Costume Parisien, 1799, dominio público), fondo removido -->
       <div class="dc-fig">
-        <img src="dc-caballero.png" alt="Caballero con traje semi-formal" loading="lazy">
-        <span class="dc-fig-label">Caballeros</span>
+        <span class="dc-medal">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M6 20 L24 30 L6 40 Z" fill="#1E3A8A"/>
+            <path d="M58 20 L40 30 L58 40 Z" fill="#1E3A8A"/>
+            <rect x="26" y="24" width="12" height="12" rx="1.5" fill="#1E3A8A"/>
+          </svg>
+        </span>
+        <span class="dc-fig-label" data-i18n="dc.men">Caballeros</span>
       </div>
-
-      <!-- DAMA — lámina de moda Regencia (Costume Français, 1799, dominio público), fondo removido -->
       <div class="dc-fig">
-        <img src="dc-dama.png" alt="Dama con vestido semi-formal" loading="lazy">
-        <span class="dc-fig-label">Damas</span>
+        <span class="dc-medal">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#1E3A8A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M24 8 C24 16 28 20 32 20 C36 20 40 16 40 8"/>
+            <path d="M24 20 L40 20 L44 30 L20 30 Z"/>
+            <path d="M20 30 L12 54 L52 54 L44 30"/>
+          </svg>
+        </span>
+        <span class="dc-fig-label" data-i18n="dc.women">Damas</span>
       </div>
     </div>
 
     <div class="dc-avoid">
-      <span class="dc-avoid-lbl">Colores &middot; por confirmar</span>
+      <span class="dc-avoid-lbl" data-i18n="dc.colorslbl">Colores &middot; por confirmar</span>
       <div class="dc-avoid-sw">
         <span class="dc-avoid-dot"></span>
-        <span class="dc-avoid-name">Azul zafiro y dorado</span>
+        <span class="dc-avoid-name" data-i18n="dc.colors">Azul zafiro y dorado</span>
       </div>
     </div>
     <div class="dc-hairline"></div>
@@ -1001,14 +1072,14 @@ footer .credit a{color:inherit;text-decoration:none;}
 
   <!-- FAMILIA -->
   <section id="sfam">
-    <div class="eyebrow eyebrow-gold rv">Con la Bendici&oacute;n de</div>
-    <h2 class="sec-title rv">Mi Familia</h2>
+    <div class="eyebrow eyebrow-gold rv" data-i18n="fam.eyebrow">Con la Bendici&oacute;n de</div>
+    <h2 class="sec-title rv" data-i18n="fam.title">Mi Familia</h2>
     <div class="fam2">
       <div class="fam2-group rv">
         <div class="fam2-medallion">
           <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </div>
-        <div class="fam2-role">Mis Padres</div>
+        <div class="fam2-role" data-i18n="fam.parents">Mis Padres</div>
         <div class="fam2-names">
           Mois&eacute;s S&aacute;enz
           <span class="fam2-amp">&amp;</span>
@@ -1020,7 +1091,7 @@ footer .credit a{color:inherit;text-decoration:none;}
         <div class="fam2-medallion">
           <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </div>
-        <div class="fam2-role">Mis Padrinos</div>
+        <div class="fam2-role" data-i18n="fam.godparents">Mis Padrinos</div>
         <div class="fam2-names">
           David S&aacute;nchez
           <span class="fam2-amp">&amp;</span>
@@ -1047,9 +1118,9 @@ footer .credit a{color:inherit;text-decoration:none;}
   <section class="rv sec-tex" id="sgifts">
     <div class="sec-veil"></div>
     <div class="sec-bg-botanica" style="background-image:url('banda-oro-1.jpg');opacity:.20"></div>
-    <div class="eyebrow">Con Cari&ntilde;o</div>
-    <h2 class="sec-title rv">Mesa de Regalos</h2>
-    <p style="text-align:center;font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;font-weight:500;color:var(--text);opacity:.80;line-height:1.75;margin-bottom:28px;">
+    <div class="eyebrow" data-i18n="gift.eyebrow">Con Cari&ntilde;o</div>
+    <h2 class="sec-title rv" data-i18n="gift.title">Mesa de Regalos</h2>
+    <p style="text-align:center;font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;font-weight:500;color:var(--text);opacity:.80;line-height:1.75;margin-bottom:28px;" data-i18n-html="gift.text">
       Tu presencia es el regalo m&aacute;s valioso.<br>
       Si deseas obsequiarme algo, con mucho cari&ntilde;o comparto esta opci&oacute;n.
     </p>
@@ -1092,11 +1163,11 @@ footer .credit a{color:inherit;text-decoration:none;}
         <svg class="env-mailbox-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <rect x="8" y="22" width="36" height="24" rx="5"/><path d="M8 30 Q26 38 44 30"/><rect x="18" y="8" width="16" height="16" rx="2"/><path d="M18 8 Q26 3 34 8"/><rect x="20" y="28" width="12" height="2.5" rx="1.25" fill="currentColor" stroke="none" opacity=".4"/>
         </svg>
-        <p class="env-title">Lluvia de Sobres</p>
-        <p class="env-desc">En el sal&oacute;n encontrar&aacute;s un buz&oacute;n especial &mdash;<br>con mucho cari&ntilde;o deposita ah&iacute; tu sobre.</p>
+        <p class="env-title" data-i18n="gift.rain">Lluvia de Sobres</p>
+        <p class="env-desc" data-i18n-html="gift.desc">En el sal&oacute;n encontrar&aacute;s un buz&oacute;n especial &mdash;<br>con mucho cari&ntilde;o deposita ah&iacute; tu sobre.</p>
       </div>
     </button>
-    <p class="env-tap-hint" id="envGiftHint">Toca el sobre</p>
+    <p class="env-tap-hint" id="envGiftHint" data-i18n="gift.tap">Toca el sobre</p>
     </div>
   </section>
 
@@ -1106,20 +1177,20 @@ footer .credit a{color:inherit;text-decoration:none;}
   <section id="sgal">
     <div class="sec-veil"></div>
     <div class="sec-bg-botanica" style="background-image:url('banda-oro-2.jpg');opacity:.20"></div>
-    <div class="eyebrow eyebrow-gold rv">Mis Recuerdos</div>
-    <h2 class="sec-title rv">Galer&iacute;a</h2>
-    <p class="gal-quote rv">Cada foto, un instante de este sue&ntilde;o hecho realidad.</p>
+    <div class="eyebrow eyebrow-gold rv" data-i18n="gal.eyebrow">Mis Recuerdos</div>
+    <h2 class="sec-title rv" data-i18n="gal.title">Galer&iacute;a</h2>
+    <p class="gal-quote rv" data-i18n="gal.quote">Cada foto, un instante de este sue&ntilde;o hecho realidad.</p>
     <div class="wheel-scene rv" id="wheel-scene">
       <div class="wheel-ring" id="wheel-ring">
-        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Pr&oacute;ximamente</span></div></div>
-        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Pr&oacute;ximamente</span></div></div>
-        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Pr&oacute;ximamente</span></div></div>
-        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Pr&oacute;ximamente</span></div></div>
-        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Pr&oacute;ximamente</span></div></div>
-        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Pr&oacute;ximamente</span></div></div>
+        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div></div>
+        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div></div>
+        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div></div>
+        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div></div>
+        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div></div>
+        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div></div>
       </div>
     </div>
-    <p class="gal-hint rv">Arrastra para girar</p>
+    <p class="gal-hint rv" data-i18n="gal.hint">Arrastra para girar</p>
   </section>
 
   <div class="orn rv">
@@ -1139,16 +1210,16 @@ footer .credit a{color:inherit;text-decoration:none;}
 
   <!-- ALBUM -->
   <section class="rv" id="salbum">
-    <div class="eyebrow eyebrow-gold rv">Comparte el Momento</div>
-    <h2 class="sec-title sec-title-gold rv">&Aacute;lbum Compartido</h2>
+    <div class="eyebrow eyebrow-gold rv" data-i18n="alb.eyebrow">Comparte el Momento</div>
+    <h2 class="sec-title sec-title-gold rv" data-i18n="alb.title">&Aacute;lbum Compartido</h2>
     <div class="album-card rv">
       <div class="album-icon">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
         </svg>
       </div>
-      <div class="album-title">Fotos &amp; Recuerdos</div>
-      <p class="album-text">
+      <div class="album-title" data-i18n="alb.sub">Fotos &amp; Recuerdos</div>
+      <p class="album-text" data-i18n-html="alb.text">
         Despu&eacute;s del evento, sube tus fotos y videos<br>
         al &aacute;lbum compartido. Ser&aacute; nuestro<br>
         recuerdo colectivo de esta noche tan especial.
@@ -1156,13 +1227,11 @@ footer .credit a{color:inherit;text-decoration:none;}
       <!-- PENDIENTE: reemplazar ALBUM_LINK en el JS con el link real del álbum — el QR se actualiza automáticamente -->
       <div class="album-qr" id="albumQrWrap">
         <img id="albumQrImg"
-          src="https://api.qrserver.com/v1/create-qr-code/?data=https%3A%2F%2Fxv-abigail-saenz.vercel.app&size=172x172&color=33322b&bgcolor=ffffff&margin=6&qzone=1&ecc=M"
+          src="https://api.qrserver.com/v1/create-qr-code/?data=https%3A%2F%2Fsweet-16-abigail-saenz.vercel.app&size=172x172&color=33322b&bgcolor=ffffff&margin=6&qzone=1&ecc=M"
           alt="QR &aacute;lbum compartido"
           style="width:172px;height:172px;border-radius:10px;display:block;">
       </div>
-      <a class="btn" id="albumBtn" href="#" style="background:linear-gradient(135deg,var(--gold),#a8842a);" onclick="return false;">
-        Ver &Aacute;lbum
-      </a>
+      <a class="btn" id="albumBtn" href="#" style="background:linear-gradient(135deg,var(--gold),#a8842a);" onclick="return false;" data-i18n="alb.btn">Ver &Aacute;lbum</a>
     </div>
   </section>
 
@@ -1181,7 +1250,7 @@ footer .credit a{color:inherit;text-decoration:none;}
 
   <!-- RSVP -->
   <section class="rv" id="srsvp">
-    <div class="eyebrow eyebrow-silver">Conf&iacute;rmame tu Asistencia</div>
+    <div class="eyebrow eyebrow-silver" data-i18n="rsvp.eyebrow">Conf&iacute;rmame tu Asistencia</div>
     <h2 class="sec-title rv">R.S.V.P.</h2>
     <div class="rsvp-card rv">
       <svg class="rsvp-corner rsvp-corner--tl" viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M2 50 L2 2 L50 2" stroke="var(--gold)" stroke-width=".9" opacity=".6"/><circle cx="2" cy="2" r="2.5" fill="var(--gold)" opacity=".5"/></svg>
@@ -1203,8 +1272,8 @@ footer .credit a{color:inherit;text-decoration:none;}
           </g>
         </svg>
 
-        <h2 class="rsvp-title-jen">Tu presencia <em>lo es todo</em></h2>
-        <p class="rsvp-text-jen">
+        <h2 class="rsvp-title-jen" data-i18n-html="rsvp.title">Tu presencia <em>lo es todo</em></h2>
+        <p class="rsvp-text-jen" data-i18n-html="rsvp.text">
           Conf&iacute;rmame tu asistencia antes del<br>
           <strong>15 de Mayo de 2027</strong>.<br>
           Con mucho gusto te espero.
@@ -1216,26 +1285,26 @@ footer .credit a{color:inherit;text-decoration:none;}
 
         <p id="rsvp-pases-note" style="display:none"></p>
         <div class="rsvp-pases-display" id="rsvp-pases-display" style="display:none">
-          <span class="rsvp-pases-label">Pases</span>
+          <span class="rsvp-pases-label" data-i18n="rsvp.passes">Pases</span>
           <span class="rsvp-pases-num" id="rsvp-pases-num">…</span>
         </div>
 
         <div class="rsvp-toggle">
-          <button class="rsvp-toggle-btn" id="btnYes" type="button">Asistiré</button>
-          <button class="rsvp-toggle-btn" id="btnNo" type="button">No podré asistir</button>
+          <button class="rsvp-toggle-btn" id="btnYes" type="button" data-i18n="rsvp.yes">Asistiré</button>
+          <button class="rsvp-toggle-btn" id="btnNo" type="button" data-i18n="rsvp.no">No podré asistir</button>
         </div>
 
         <div class="rsvp-fields" id="rsvp-fields" style="display:none"></div>
 
         <button class="btn-rsvp" id="rsvpBtn" type="button">
-          <span id="rsvp-btn-text">Confirmar Asistencia</span>
+          <span id="rsvp-btn-text" data-i18n="rsvp.btn">Confirmar Asistencia</span>
         </button>
 
         <p id="rsvp-feedback"></p>
 
         <div class="rsvp-deadline-jen">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>
-          Fecha l&iacute;mite &middot; 15 Mayo 2027
+          <span data-i18n="rsvp.deadline">Fecha l&iacute;mite &middot; 15 Mayo 2027</span>
         </div>
       </div>
     </div>
@@ -1244,9 +1313,9 @@ footer .credit a{color:inherit;text-decoration:none;}
   <!-- FOOTER -->
   <footer>
     <div class="fn">Abigail S&aacute;enz</div>
-    <div class="fd">12 &middot; Junio &middot; MMXXVII &middot; El Paso, Texas</div>
+    <div class="fd" data-i18n="footer.date">12 &middot; Junio &middot; MMXXVII &middot; El Paso, Texas</div>
     <div style="width:50px;height:1px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.4;"></div>
-    <p class="credit">Dise&ntilde;o por <a href="https://instagram.com/elysium.invitaciones" target="_blank" rel="noopener">@elysium.invitaciones</a></p>
+    <p class="credit"><span data-i18n="credit">Dise&ntilde;o por</span> <a href="https://instagram.com/elysium.invitaciones" target="_blank" rel="noopener">@elysium.invitaciones</a></p>
   </footer>
 
 </div><!-- /wrap -->
@@ -1271,12 +1340,82 @@ footer .credit a{color:inherit;text-decoration:none;}
   </div>
 </button>
 <audio id="bgAudio" loop preload="none">
-  <source src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/xv-abigail-saenz/cancion.mp3" type="audio/mpeg">
+  <source src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/xv-abigail-saenz/cancion.mp3?v=2" type="audio/mpeg">
 </audio>
 
 <script>
 window.scrollTo(0,0);
 history.scrollRestoration='manual';
+
+/* ── ELYSIUM I18N ───────────────────────────────────────────────────── */
+window.ELY_I18N = (function(){
+  var EN = {"env.tap": "Tap to open", "loader.tag": "My Sweet 16 &middot; June 12, 2027", "hero.eyebrow": "MY SWEET 16", "hero.date": "June &middot; 12 &middot; 2027", "footer.date": "June &middot; 12 &middot; MMXXVII &middot; El Paso, Texas", "fecha.rom": "June &middot; 12 &middot; MMXXVII", "portrait.eyebrow": "The Birthday Girl", "photo.soon": "Coming soon", "portrait.tag": "Sweet 16 &middot; 2027", "cd.title": "Countdown", "cd.days": "Days", "cd.hours": "Hours", "cd.mins": "Minutes", "cd.secs": "Seconds", "cd.quote": "Every second closer to this very special night", "cal.eyebrow": "Don't forget", "cal.title": "Save the Date", "cal.text": "Add the event to your calendar so you never forget", "cal.btn": "Add to Google Calendar", "iti.eyebrow": "Schedule of the Day", "iti.title": "Itinerary", "iti.service": "Service of Thanksgiving", "iti.reception": "Reception", "iti.waltz": "Waltz", "iti.dinner": "Dinner", "iti.dinnerservice": "Dinner Service", "iti.dance": "Let's Dance!", "iti.party": "Party", "iti.atvenue": "At the reception venue", "iti.directions": "Get Directions", "dc.eyebrow": "Dress Code", "dc.title": "Semi-formal", "dc.sub": "Elegant", "dc.men": "Gentlemen", "dc.women": "Ladies", "dc.colorslbl": "Colors &middot; to be confirmed", "dc.colors": "Sapphire blue and gold", "fam.eyebrow": "With the Blessing of", "fam.title": "My Family", "fam.parents": "My Parents", "fam.godparents": "My Godparents", "gift.eyebrow": "With Love", "gift.title": "Gift Registry", "gift.rain": "Shower of Envelopes", "gift.tap": "Tap the envelope", "gal.eyebrow": "My Memories", "gal.title": "Gallery", "gal.quote": "Every photo, a moment of this dream come true.", "gal.hint": "Drag to spin", "alb.eyebrow": "Share the Moment", "alb.title": "Shared Album", "alb.sub": "Photos &amp; Memories", "alb.btn": "View Album", "rsvp.eyebrow": "Please Confirm Your Attendance", "rsvp.passes": "Passes", "rsvp.yes": "I'll be there", "rsvp.no": "I can't make it", "rsvp.btn": "Confirm Attendance", "rsvp.deadline": "Deadline &middot; May 15, 2027", "credit": "Designed by", "intro.text": "<span class=\"intro-drop\">T</span>here are dreams life gives us only once.\n        With a heart full of joy, the honor of your presence is requested\n        to join <strong>Abigail S&aacute;enz</strong> in the celebration of her Sweet 16\n        &mdash; the beginning of a new chapter filled with dreams and blessings.\n        Your presence will light up this very special night.", "gift.text": "Your presence is the most precious gift.<br>\n      If you wish to give me something, I lovingly share this option.", "gift.desc": "At the venue you will find a special box &mdash;<br>lovingly drop your envelope there.", "alb.text": "After the event, upload your photos and videos<br>\n        to the shared album. It will be our<br>\n        collective memory of this very special night.", "rsvp.title": "Your presence <em>means everything</em>", "rsvp.text": "Please confirm your attendance before<br>\n          <strong>May 15, 2027</strong>.<br>\n          I will be delighted to have you there.", "rsvp.names1": "Your full name", "rsvp.namesN": "Guest ", "rsvp.for": "This invitation is for ", "rsvp.sending": "Sending…", "rsvp.thanks": "Thank you! Your response has been recorded.", "rsvp.errNames": "Please write the name of each guest.", "rsvp.errChoice": "Please let me know whether you will attend.", "rsvp.errNet": "Your response could not be sent. Please try again.", "rsvp.closed": "The confirmation deadline has passed.", "rsvp.done": "Confirmed", "rsvp.update": "Update response", "rsvp.deadlineBtn": "Deadline passed", "rsvp.closedMsg": "The deadline to confirm attendance has passed.", "rsvp.pickOne": "Please select whether you will attend.", "rsvp.atLeastOne": "Please write at least one name.", "rsvp.sendingBtn": "Sending…", "rsvp.already.yes": "Your attendance is already confirmed! You can update your response.", "rsvp.already.no": "We have you down as unable to attend. You can change your response.", "rsvp.ok.yes": "Your attendance has been confirmed! See you soon.", "rsvp.ok.no": "We have noted that you cannot attend. Thank you for letting us know!", "rsvp.neterr": "Connection error. Please try again."};
+  var ES = {};                       // el español es lo que ya está escrito en el HTML
+  var lang = 'es', captured = false;
+
+  function capture(){
+    if(captured) return; captured = true;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      ES[el.getAttribute('data-i18n')] = el.innerHTML;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      ES['@'+el.getAttribute('data-i18n-html')] = el.innerHTML;
+    });
+  }
+
+  function apply(l){
+    capture();
+    lang = (l === 'en') ? 'en' : 'es';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      var v = (lang === 'en') ? EN[k] : ES[k];
+      if(v != null) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-html');
+      var v = (lang === 'en') ? EN[k] : ES['@'+k];
+      if(v != null) el.innerHTML = v;
+    });
+    document.title = (lang === 'en')
+      ? "Abigail Sáenz · My Sweet 16 · June 12, 2027"
+      : "Abigail Sáenz · Mi Sweet 16 · 12 Junio 2027";
+    var t = document.getElementById('langSwitchTxt');
+    if(t) t.textContent = (lang === 'en') ? 'ES' : 'EN';
+    try{ localStorage.setItem('ely_lang', lang); }catch(e){}
+    document.dispatchEvent(new CustomEvent('ely:lang', {detail:{lang:lang}}));
+  }
+
+  return {
+    apply: apply,
+    get: function(){ return lang; },
+    t: function(k){ capture(); return (lang === 'en') ? (EN[k] != null ? EN[k] : ES[k]) : ES[k]; },
+    EN: EN
+  };
+})();
+
+/* pantalla de idioma: va ANTES del sobre */
+(function(){
+  var scr = document.getElementById('langScreen');
+  var sw  = document.getElementById('langSwitch');
+  if(!scr) return;
+  requestAnimationFrame(function(){ scr.classList.add('show'); });
+
+  function choose(l){
+    window.ELY_I18N.apply(l);
+    scr.classList.add('gone');
+    setTimeout(function(){ scr.style.display = 'none'; }, 750);
+    if(sw) sw.classList.add('show');
+    document.dispatchEvent(new CustomEvent('ely:langready', {detail:{lang:l}}));
+  }
+  scr.querySelectorAll('[data-lang]').forEach(function(b){
+    b.addEventListener('click', function(){ choose(b.getAttribute('data-lang')); });
+  });
+  if(sw) sw.addEventListener('click', function(){
+    window.ELY_I18N.apply(window.ELY_I18N.get() === 'en' ? 'es' : 'en');
+  });
+})();
+
 gsap.registerPlugin(ScrollTrigger);
 
 /* Loader name animado */
@@ -1294,9 +1433,18 @@ gsap.registerPlugin(ScrollTrigger);
   var opened=false;
   var invitationReady=false;
 
-  gsap.timeline()
-    .to(envScreen,{opacity:1,duration:1.2,ease:'power2.out',delay:0.3})
-    .to(hint,{opacity:1,duration:0.9,ease:'power2.out'},'-=0.5');
+  function showEnvelope(){
+    gsap.timeline()
+      .to(envScreen,{opacity:1,duration:1.2,ease:'power2.out',delay:0.15})
+      .to(hint,{opacity:1,duration:0.9,ease:'power2.out'},'-=0.5');
+  }
+  if(document.getElementById('langScreen') && !document.getElementById('langScreen').classList.contains('gone')){
+    document.addEventListener('ely:langready', showEnvelope, {once:true});
+    /* red de seguridad: si la pantalla de idioma fallara, el sobre igual aparece */
+    setTimeout(function(){ if(getComputedStyle(envScreen).opacity === '0') showEnvelope(); }, 12000);
+  } else {
+    showEnvelope();
+  }
 
   function revealInvitation(){
     if(invitationReady)return;
@@ -1414,8 +1562,8 @@ gsap.fromTo('.itv4-card',{opacity:0,y:24,scale:.95},{
 
 /* GOOGLE CALENDAR */
 (function(){
-  var t=encodeURIComponent('XV Años de Abigail Sáenz');
-  var d=encodeURIComponent('Misa: 3:00 PM — Christ the King Presbyterian Church · Recepción: 6:00 PM — Grace Gardens Event Center');
+  var t=encodeURIComponent(window.ELY_I18N && window.ELY_I18N.get()==='en' ? "Abigail Sáenz's Sweet 16" : 'Sweet 16 de Abigail Sáenz');
+  var d=encodeURIComponent(window.ELY_I18N && window.ELY_I18N.get()==='en' ? 'Service of Thanksgiving: 3:00 PM — Christ the King Presbyterian Church · Reception: 6:00 PM — Grace Gardens Event Center' : 'Servicio de Acción de Gracias: 3:00 PM — Christ the King Presbyterian Church · Recepción: 6:00 PM — Grace Gardens Event Center');
   var l=encodeURIComponent('Grace Gardens Event Center, 6701 Westside Dr, El Paso, TX 79932');
   document.getElementById('gcalBtn').href=
     'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+t+'&dates=20270612T210000Z/20270613T050000Z&details='+d+'&location='+l;
@@ -1423,8 +1571,12 @@ gsap.fromTo('.itv4-card',{opacity:0,y:24,scale:.95},{
 
 /* RSVP — PANEL INTEGRATION (guard silencioso + caché de nombres) */
 (function(){
+  function T(k, es){
+    try{ if(window.ELY_I18N && window.ELY_I18N.get()==='en' && window.ELY_I18N.EN[k]) return window.ELY_I18N.EN[k]; }catch(e){}
+    return es;
+  }
   var PANEL_API = 'https://panel-invitados.vercel.app/api/confirmar';
-  var RSVP_URL  = 'https://xv-abigail-saenz.vercel.app';
+  var RSVP_URL  = 'https://sweet-16-abigail-saenz.vercel.app';
   var DEADLINE  = new Date(2027, 4, 15, 23, 59, 59, 999);
   var frozen    = Date.now() > DEADLINE.getTime();
   var params    = new URLSearchParams(window.location.search);
@@ -1446,7 +1598,7 @@ gsap.fromTo('.itv4-card',{opacity:0,y:24,scale:.95},{
   if(!btnConf || !btnYes) return;
 
   if(urlPara){
-    noteEl.textContent = 'Esta invitación es para ' + urlPara;
+    noteEl.textContent = T('rsvp.for','Esta invitación es para ') + urlPara;
     noteEl.style.display = 'block';
     dispEl.style.display = 'flex';
     btnYes.disabled = true;
@@ -1461,7 +1613,7 @@ gsap.fromTo('.itv4-card',{opacity:0,y:24,scale:.95},{
       var inp = document.createElement('input');
       inp.type = 'text';
       inp.className = 'rsvp-input';
-      inp.placeholder = n === 1 ? 'Tu nombre completo' : 'Invitado ' + (i+1);
+      inp.placeholder = n === 1 ? T('rsvp.names1','Tu nombre completo') : T('rsvp.namesN','Invitado ') + (i+1);
       inp.autocomplete = 'off';
       inp.maxLength = 60;
       inp.value = savedNames[i] || '';
@@ -1504,11 +1656,11 @@ gsap.fromTo('.itv4-card',{opacity:0,y:24,scale:.95},{
             savedNames = d.nombres_confirmados.slice();
           }
           selectRsvp(d.estado === 'confirmado' ? 'yes' : 'no');
-          btnText.textContent = 'Actualizar respuesta';
+          btnText.textContent = T('rsvp.update','Actualizar respuesta');
           feedEl.style.color = 'var(--dark)';
           feedEl.textContent = d.estado === 'confirmado'
-            ? '¡Ya tienes confirmada tu asistencia! Puedes actualizar tu respuesta.'
-            : 'Ya tienes registrado que no podrás asistir. Puedes cambiar tu respuesta.';
+            ? T('rsvp.already.yes','¡Ya tienes confirmada tu asistencia! Puedes actualizar tu respuesta.')
+            : T('rsvp.already.no','Ya tienes registrado que no podrás asistir. Puedes cambiar tu respuesta.');
         }
       })
       .catch(function(){
@@ -1522,15 +1674,15 @@ gsap.fromTo('.itv4-card',{opacity:0,y:24,scale:.95},{
     btnYes.disabled = true;
     btnNo.disabled  = true;
     btnConf.disabled = true;
-    btnText.textContent = 'Fecha límite alcanzada';
-    feedEl.textContent = 'La fecha para confirmar asistencia ha pasado.';
+    btnText.textContent = T('rsvp.deadlineBtn','Fecha límite alcanzada');
+    feedEl.textContent = T('rsvp.closedMsg','La fecha para confirmar asistencia ha pasado.');
   }
 
   btnConf.addEventListener('click', function(){
     if(frozen) return;
     if(!rsvpChoice){
       feedEl.style.color = '#9a4a3a';
-      feedEl.textContent = 'Por favor selecciona si asistirás o no.';
+      feedEl.textContent = T('rsvp.pickOne','Por favor selecciona si asistirás o no.');
       return;
     }
     var nombres = [];
@@ -1542,11 +1694,11 @@ gsap.fromTo('.itv4-card',{opacity:0,y:24,scale:.95},{
       }
       if(nombres.length === 0){
         feedEl.style.color = '#9a4a3a';
-        feedEl.textContent = 'Por favor escribe al menos un nombre.';
+        feedEl.textContent = T('rsvp.atLeastOne','Por favor escribe al menos un nombre.');
         return;
       }
     }
-    btnText.textContent = 'Enviando…';
+    btnText.textContent = T('rsvp.sendingBtn','Enviando…');
     btnConf.disabled = true;
     feedEl.textContent = ''; feedEl.style.color = '';
     fetch(PANEL_API, {
@@ -1562,18 +1714,18 @@ gsap.fromTo('.itv4-card',{opacity:0,y:24,scale:.95},{
     })
     .then(function(r){ return r.json(); })
     .then(function(){
-      btnText.textContent = 'Actualizar respuesta';
+      btnText.textContent = T('rsvp.update','Actualizar respuesta');
       btnConf.disabled = false;
       feedEl.style.color = 'var(--dark)';
       feedEl.textContent = rsvpChoice === 'yes'
-        ? '¡Tu asistencia ha sido confirmada! Nos vemos pronto.'
-        : 'Hemos registrado que no podrás asistir. ¡Gracias por avisarnos!';
+        ? T('rsvp.ok.yes','¡Tu asistencia ha sido confirmada! Nos vemos pronto.')
+        : T('rsvp.ok.no','Hemos registrado que no podrás asistir. ¡Gracias por avisarnos!');
     })
     .catch(function(){
-      btnText.textContent = 'Confirmar Asistencia';
+      btnText.textContent = T('rsvp.btn','Confirmar Asistencia');
       btnConf.disabled = false;
       feedEl.style.color = '#9a4a3a';
-      feedEl.textContent = 'Error de conexión. Intenta de nuevo.';
+      feedEl.textContent = T('rsvp.neterr','Error de conexión. Intenta de nuevo.');
     });
   });
 })();
