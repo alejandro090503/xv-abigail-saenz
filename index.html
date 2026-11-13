@@ -54,7 +54,10 @@ body{
   position:fixed;inset:0;z-index:10000;
   overflow:hidden;cursor:pointer;
   opacity:0;background:#eef3fa;
+  /* invisible encima de todo: no debe robarle el toque al selector de idioma */
+  pointer-events:none;
 }
+#envelope-screen.ready{pointer-events:auto;}
 #env-image{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:contain;object-position:center;z-index:2;
@@ -343,7 +346,7 @@ section > *{position:relative;z-index:1;}
   transition:opacity .3s,transform .3s;border:none;cursor:pointer;
   box-shadow:0 4px 16px rgba(74,123,183,0.32);
 }
-.btn:hover{opacity:.9;transform:translateY(-2px);}
+
 
 /* CALENDAR */
 .cal-c{text-align:center;}
@@ -490,8 +493,8 @@ section > *{position:relative;z-index:1;}
 }
 .btn-rsvp svg{flex-shrink:0;}
 .btn-rsvp::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--green) 0%,var(--blush) 100%);opacity:0;transition:opacity .4s;border-radius:50px;}
-.btn-rsvp:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(74,123,183,.30);}
-.btn-rsvp:hover::after{opacity:1;}
+
+
 .btn-rsvp > *{position:relative;z-index:1;}
 .btn-rsvp:disabled{opacity:.6;cursor:not-allowed;transform:none}
 #rsvp-pases-note{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--dark);margin:0 auto 14px;line-height:1.5}
@@ -524,7 +527,7 @@ footer .credit a{color:inherit;text-decoration:none;}
 /* MUSICA — Disco de Vinilo */
 .vinyl-btn{position:fixed;bottom:20px;right:20px;z-index:998;width:72px;height:72px;border-radius:50%;padding:0;border:none;cursor:pointer;background:transparent;opacity:0;transform:scale(.6);pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 4px 18px rgba(0,0,0,.35),0 0 0 1px rgba(212,175,55,.14);}
 .vinyl-btn.is-ready{opacity:1;transform:scale(1);pointer-events:auto}
-.vinyl-btn:hover{transform:scale(1.1)}
+
 .vinyl-spin{width:100%;height:100%;border-radius:50%;position:relative;transition:none;}
 .vinyl-btn.is-playing .vinyl-spin{animation:vinylSpin 1.8s linear infinite}
 @keyframes vinylSpin{to{transform:rotate(360deg)}}
@@ -653,11 +656,11 @@ footer .credit a{color:inherit;text-decoration:none;}
   box-shadow:0 5px 18px rgba(30,58,138,.32);transition:transform .2s,box-shadow .2s;
   position:relative;z-index:1;
 }
-.btn-ubic:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(30,58,138,.42);}
+
 
 /* ELYSIUM I18N — selector de idioma */
 #langScreen{
-  position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;
+  position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:34px;padding:32px;
   background:linear-gradient(170deg,#f7f8fb 0%,#e8eef9 48%,#dfe8f6 100%);
   opacity:0;transition:opacity .7s ease;
@@ -682,7 +685,7 @@ footer .credit a{color:inherit;text-decoration:none;}
   box-shadow:0 8px 24px rgba(30,58,138,.28);
   transition:transform .22s ease,box-shadow .22s ease;
 }
-.lang-btn:hover,.lang-btn:focus-visible{transform:translateY(-2px);box-shadow:0 14px 32px rgba(30,58,138,.38);outline:none;}
+
 .lang-btn small{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
   font-size:13px;letter-spacing:.08em;text-transform:none;opacity:.86;}
 /* cambiar de idioma despues, desde la propia invitacion */
@@ -694,6 +697,21 @@ footer .credit a{color:inherit;text-decoration:none;}
   border-radius:50px;box-shadow:0 4px 14px rgba(30,58,138,.14);backdrop-filter:blur(6px);
 }
 .lang-switch.show{display:flex;}
+
+/* :hover SOLO en raton. En pantalla tactil iOS se queda pegado y el primer
+   toque se gasta en el hover en vez de disparar el click (boton "muerto"). */
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{opacity:.9;transform:translateY(-2px);}
+  .btn-rsvp:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(74,123,183,.30);}
+  .btn-rsvp:hover::after{opacity:1;}
+  .vinyl-btn:hover{transform:scale(1.1)}
+  .btn-ubic:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(30,58,138,.42);}
+  .lang-btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(30,58,138,.38);}
+}
+.lang-btn:focus-visible{outline:none;box-shadow:0 14px 32px rgba(30,58,138,.38);}
+/* respuesta inmediata al toque, sin el retardo de 300ms */
+.btn,.btn-rsvp,.btn-ubic,.lang-btn,.lang-switch,.vinyl-btn,.rsvp-toggle-btn,.env-interactive{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.lang-btn:active{transform:scale(.97);}
 </style>
 </head>
 <body>
@@ -1404,16 +1422,35 @@ window.ELY_I18N = (function(){
   function choose(l){
     window.ELY_I18N.apply(l);
     scr.classList.add('gone');
+    scr.style.pointerEvents = 'none';
     setTimeout(function(){ scr.style.display = 'none'; }, 750);
     if(sw) sw.classList.add('show');
     document.dispatchEvent(new CustomEvent('ely:langready', {detail:{lang:l}}));
   }
+  var picked = false;
+  function pick(b, e){
+    if(picked) return;          /* un solo idioma, aunque lleguen pointerup y click */
+    picked = true;
+    if(e) e.preventDefault();
+    choose(b.getAttribute('data-lang'));
+  }
   scr.querySelectorAll('[data-lang]').forEach(function(b){
-    b.addEventListener('click', function(){ choose(b.getAttribute('data-lang')); });
+    b.addEventListener('pointerup', function(e){ pick(b, e); });
+    b.addEventListener('click',     function(e){ pick(b, e); });
+    /* navegadores viejos sin pointer events */
+    b.addEventListener('touchend',  function(e){ pick(b, e); });
   });
-  if(sw) sw.addEventListener('click', function(){
-    window.ELY_I18N.apply(window.ELY_I18N.get() === 'en' ? 'es' : 'en');
-  });
+  if(sw){
+    var swBusy = false;
+    function toggleLang(e){
+      if(swBusy) return; swBusy = true;
+      setTimeout(function(){ swBusy = false; }, 400);
+      if(e) e.preventDefault();
+      window.ELY_I18N.apply(window.ELY_I18N.get() === 'en' ? 'es' : 'en');
+    }
+    sw.addEventListener('pointerup', toggleLang);
+    sw.addEventListener('click', toggleLang);
+  }
 })();
 
 gsap.registerPlugin(ScrollTrigger);
@@ -1434,6 +1471,7 @@ gsap.registerPlugin(ScrollTrigger);
   var invitationReady=false;
 
   function showEnvelope(){
+    envScreen.classList.add('ready');
     gsap.timeline()
       .to(envScreen,{opacity:1,duration:1.2,ease:'power2.out',delay:0.15})
       .to(hint,{opacity:1,duration:0.9,ease:'power2.out'},'-=0.5');
