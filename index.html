@@ -613,18 +613,6 @@ footer .credit a{color:inherit;text-decoration:none;}
 .env-interactive.open~.env-tap-hint{opacity:0!important;animation:none;pointer-events:none;}
 @media(prefers-reduced-motion:reduce){.env-body.landed,.env-tap-hint.show{animation:none!important}}
 
-/* MARCOS DE FOTO VACIOS — a la espera de las fotos de la quinceanera */
-.photo-empty{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  background:linear-gradient(150deg,rgba(222,232,245,.55),rgba(247,248,251,.9) 55%,rgba(232,205,122,.16));}
-.photo-empty svg{width:34px;height:34px;opacity:.45;}
-.photo-empty--portrait{
-  width:210px;height:260px;
-  border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;
-  border:4px solid rgba(212,175,55,.55);
-  box-shadow:0 8px 32px rgba(30,58,138,.13),0 2px 8px rgba(212,175,55,.18),inset 0 0 0 2px rgba(255,255,255,.6);
-}
-.photo-empty--portrait svg{width:42px;height:42px;}
-.photo-empty span{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--dark);opacity:.6;}
 
 /* ITINERARIO EN CARDS (diseno de la seccion Ubicacion de xv-andrea-phi) */
 #siti{position:relative;}
@@ -712,6 +700,15 @@ footer .credit a{color:inherit;text-decoration:none;}
 /* respuesta inmediata al toque, sin el retardo de 300ms */
 .btn,.btn-rsvp,.btn-ubic,.lang-btn,.lang-switch,.vinyl-btn,.rsvp-toggle-btn,.env-interactive{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 .lang-btn:active{transform:scale(.97);}
+
+/* Medallon del retrato: pieza ilustrada mientras no hay foto de la festejada */
+.portrait-emblem{
+  width:210px;height:260px;overflow:hidden;
+  border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;
+  border:4px solid rgba(212,175,55,.55);
+  box-shadow:0 8px 32px rgba(30,58,138,.18),0 2px 8px rgba(212,175,55,.2),inset 0 0 0 2px rgba(255,255,255,.35);
+}
+.portrait-emblem svg{width:100%;height:100%;display:block;}
 </style>
 </head>
 <body>
@@ -853,7 +850,40 @@ footer .credit a{color:inherit;text-decoration:none;}
         <circle cx="10" cy="16" r="1.8" fill="#bcd2ec" opacity=".7"/>
         <circle cx="22" cy="6" r="2" fill="#4A7BB7" opacity=".5"/>
       </svg>
-      <div class="photo-empty photo-empty--portrait" role="img" aria-label="Espacio para la foto de la quinceanera"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div>
+      <div class="portrait-emblem" role="img" aria-label="Monograma de Abigail S&aacute;enz">
+        <svg viewBox="0 0 210 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="pe-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1E3A8A"/>
+              <stop offset="52%" stop-color="#15295c"/>
+              <stop offset="100%" stop-color="#0d1c3f"/>
+            </linearGradient>
+            <linearGradient id="pe-oro" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e8cd7a"/>
+              <stop offset="46%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#a8842a"/>
+            </linearGradient>
+          </defs>
+          <rect width="210" height="260" fill="url(#pe-bg)"/>
+          <g fill="none" stroke="url(#pe-oro)" opacity=".55">
+            <ellipse cx="105" cy="130" rx="74" ry="96" stroke-width="1"/>
+            <ellipse cx="105" cy="130" rx="66" ry="88" stroke-width=".55" opacity=".7"/>
+          </g>
+          <g stroke="url(#pe-oro)" fill="none" stroke-linecap="round" opacity=".85">
+            <path d="M105 30 Q93 44 105 56 Q117 44 105 30Z" fill="url(#pe-oro)" opacity=".5" stroke="none"/>
+            <path d="M80 44 Q105 24 130 44" stroke-width=".9" opacity=".6"/>
+            <path d="M80 216 Q105 236 130 216" stroke-width=".9" opacity=".6"/>
+            <path d="M105 204 Q93 218 105 230 Q117 218 105 204Z" fill="url(#pe-oro)" opacity=".5" stroke="none"/>
+          </g>
+          <g fill="url(#pe-oro)" opacity=".75">
+            <circle cx="46" cy="96" r="2.4"/><circle cx="164" cy="96" r="2.4"/>
+            <circle cx="46" cy="164" r="2.4"/><circle cx="164" cy="164" r="2.4"/>
+            <circle cx="60" cy="130" r="1.5" opacity=".6"/><circle cx="150" cy="130" r="1.5" opacity=".6"/>
+          </g>
+          <text x="105" y="152" text-anchor="middle" font-family="'Great Vibes',cursive"
+                font-size="86" fill="url(#pe-oro)">AS</text>
+        </svg>
+      </div>
     </div>
     <div class="portrait-name rv">Abigail S&aacute;enz</div>
     <div class="portrait-tag rv" data-i18n="portrait.tag">Sweet 16 &middot; 2027</div>
@@ -1192,7 +1222,10 @@ footer .credit a{color:inherit;text-decoration:none;}
 
 
   <!-- GALERIA — rueda 3D -->
-  <section id="sgal">
+  <!-- GALERIA OCULTA: esperando las fotos de Abigail.
+       PARA REACTIVARLA: quita el style="display:none" de la linea de abajo
+       y cambia cada <div class="wheel-card"> por <div class="wheel-card"><img src="fotoN.jpg" alt="Abigail Saenz"> -->
+  <section id="sgal" style="display:none">
     <div class="sec-veil"></div>
     <div class="sec-bg-botanica" style="background-image:url('banda-oro-2.jpg');opacity:.20"></div>
     <div class="eyebrow eyebrow-gold rv" data-i18n="gal.eyebrow">Mis Recuerdos</div>
@@ -1200,12 +1233,12 @@ footer .credit a{color:inherit;text-decoration:none;}
     <p class="gal-quote rv" data-i18n="gal.quote">Cada foto, un instante de este sue&ntilde;o hecho realidad.</p>
     <div class="wheel-scene rv" id="wheel-scene">
       <div class="wheel-ring" id="wheel-ring">
-        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div></div>
-        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div></div>
-        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div></div>
-        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div></div>
-        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div></div>
-        <div class="wheel-card"><div class="photo-empty" role="img" aria-label="Espacio para foto"><svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span data-i18n="photo.soon">Pr&oacute;ximamente</span></div></div>
+        <!-- <div class="wheel-card"><img src="fotoN.jpg" alt="Abigail Saenz" decoding="async"></div> -->
+        <!-- <div class="wheel-card"><img src="fotoN.jpg" alt="Abigail Saenz" decoding="async"></div> -->
+        <!-- <div class="wheel-card"><img src="fotoN.jpg" alt="Abigail Saenz" decoding="async"></div> -->
+        <!-- <div class="wheel-card"><img src="fotoN.jpg" alt="Abigail Saenz" decoding="async"></div> -->
+        <!-- <div class="wheel-card"><img src="fotoN.jpg" alt="Abigail Saenz" decoding="async"></div> -->
+        <!-- <div class="wheel-card"><img src="fotoN.jpg" alt="Abigail Saenz" decoding="async"></div> -->
       </div>
     </div>
     <p class="gal-hint rv" data-i18n="gal.hint">Arrastra para girar</p>
@@ -1367,7 +1400,7 @@ history.scrollRestoration='manual';
 
 /* ── ELYSIUM I18N ───────────────────────────────────────────────────── */
 window.ELY_I18N = (function(){
-  var EN = {"env.tap": "Tap to open", "loader.tag": "My Sweet 16 &middot; June 12, 2027", "hero.eyebrow": "MY SWEET 16", "hero.date": "June &middot; 12 &middot; 2027", "footer.date": "June &middot; 12 &middot; MMXXVII &middot; El Paso, Texas", "fecha.rom": "June &middot; 12 &middot; MMXXVII", "portrait.eyebrow": "The Birthday Girl", "photo.soon": "Coming soon", "portrait.tag": "Sweet 16 &middot; 2027", "cd.title": "Countdown", "cd.days": "Days", "cd.hours": "Hours", "cd.mins": "Minutes", "cd.secs": "Seconds", "cd.quote": "Every second closer to this very special night", "cal.eyebrow": "Don't forget", "cal.title": "Save the Date", "cal.text": "Add the event to your calendar so you never forget", "cal.btn": "Add to Google Calendar", "iti.eyebrow": "Schedule of the Day", "iti.title": "Itinerary", "iti.service": "Service of Thanksgiving", "iti.reception": "Reception", "iti.waltz": "Waltz", "iti.dinner": "Dinner", "iti.dinnerservice": "Dinner Service", "iti.dance": "Let's Dance!", "iti.party": "Party", "iti.atvenue": "At the reception venue", "iti.directions": "Get Directions", "dc.eyebrow": "Dress Code", "dc.title": "Semi-formal", "dc.sub": "Elegant", "dc.men": "Gentlemen", "dc.women": "Ladies", "dc.colorslbl": "Colors &middot; to be confirmed", "dc.colors": "Sapphire blue and gold", "fam.eyebrow": "With the Blessing of", "fam.title": "My Family", "fam.parents": "My Parents", "fam.godparents": "My Godparents", "gift.eyebrow": "With Love", "gift.title": "Gift Registry", "gift.rain": "Shower of Envelopes", "gift.tap": "Tap the envelope", "gal.eyebrow": "My Memories", "gal.title": "Gallery", "gal.quote": "Every photo, a moment of this dream come true.", "gal.hint": "Drag to spin", "alb.eyebrow": "Share the Moment", "alb.title": "Shared Album", "alb.sub": "Photos &amp; Memories", "alb.btn": "View Album", "rsvp.eyebrow": "Please Confirm Your Attendance", "rsvp.passes": "Passes", "rsvp.yes": "I'll be there", "rsvp.no": "I can't make it", "rsvp.btn": "Confirm Attendance", "rsvp.deadline": "Deadline &middot; May 15, 2027", "credit": "Designed by", "intro.text": "<span class=\"intro-drop\">T</span>here are dreams life gives us only once.\n        With a heart full of joy, the honor of your presence is requested\n        to join <strong>Abigail S&aacute;enz</strong> in the celebration of her Sweet 16\n        &mdash; the beginning of a new chapter filled with dreams and blessings.\n        Your presence will light up this very special night.", "gift.text": "Your presence is the most precious gift.<br>\n      If you wish to give me something, I lovingly share this option.", "gift.desc": "At the venue you will find a special box &mdash;<br>lovingly drop your envelope there.", "alb.text": "After the event, upload your photos and videos<br>\n        to the shared album. It will be our<br>\n        collective memory of this very special night.", "rsvp.title": "Your presence <em>means everything</em>", "rsvp.text": "Please confirm your attendance before<br>\n          <strong>May 15, 2027</strong>.<br>\n          I will be delighted to have you there.", "rsvp.names1": "Your full name", "rsvp.namesN": "Guest ", "rsvp.for": "This invitation is for ", "rsvp.sending": "Sending…", "rsvp.thanks": "Thank you! Your response has been recorded.", "rsvp.errNames": "Please write the name of each guest.", "rsvp.errChoice": "Please let me know whether you will attend.", "rsvp.errNet": "Your response could not be sent. Please try again.", "rsvp.closed": "The confirmation deadline has passed.", "rsvp.done": "Confirmed", "rsvp.update": "Update response", "rsvp.deadlineBtn": "Deadline passed", "rsvp.closedMsg": "The deadline to confirm attendance has passed.", "rsvp.pickOne": "Please select whether you will attend.", "rsvp.atLeastOne": "Please write at least one name.", "rsvp.sendingBtn": "Sending…", "rsvp.already.yes": "Your attendance is already confirmed! You can update your response.", "rsvp.already.no": "We have you down as unable to attend. You can change your response.", "rsvp.ok.yes": "Your attendance has been confirmed! See you soon.", "rsvp.ok.no": "We have noted that you cannot attend. Thank you for letting us know!", "rsvp.neterr": "Connection error. Please try again."};
+  var EN = {"env.tap": "Tap to open", "loader.tag": "My Sweet 16 &middot; June 12, 2027", "hero.eyebrow": "MY SWEET 16", "hero.date": "June &middot; 12 &middot; 2027", "footer.date": "June &middot; 12 &middot; MMXXVII &middot; El Paso, Texas", "fecha.rom": "June &middot; 12 &middot; MMXXVII", "portrait.eyebrow": "The Birthday Girl", "portrait.tag": "Sweet 16 &middot; 2027", "cd.title": "Countdown", "cd.days": "Days", "cd.hours": "Hours", "cd.mins": "Minutes", "cd.secs": "Seconds", "cd.quote": "Every second closer to this very special night", "cal.eyebrow": "Don't forget", "cal.title": "Save the Date", "cal.text": "Add the event to your calendar so you never forget", "cal.btn": "Add to Google Calendar", "iti.eyebrow": "Schedule of the Day", "iti.title": "Itinerary", "iti.service": "Service of Thanksgiving", "iti.reception": "Reception", "iti.waltz": "Waltz", "iti.dinner": "Dinner", "iti.dinnerservice": "Dinner Service", "iti.dance": "Let's Dance!", "iti.party": "Party", "iti.atvenue": "At the reception venue", "iti.directions": "Get Directions", "dc.eyebrow": "Dress Code", "dc.title": "Semi-formal", "dc.sub": "Elegant", "dc.men": "Gentlemen", "dc.women": "Ladies", "dc.colorslbl": "Colors &middot; to be confirmed", "dc.colors": "Sapphire blue and gold", "fam.eyebrow": "With the Blessing of", "fam.title": "My Family", "fam.parents": "My Parents", "fam.godparents": "My Godparents", "gift.eyebrow": "With Love", "gift.title": "Gift Registry", "gift.rain": "Shower of Envelopes", "gift.tap": "Tap the envelope", "gal.eyebrow": "My Memories", "gal.title": "Gallery", "gal.quote": "Every photo, a moment of this dream come true.", "gal.hint": "Drag to spin", "alb.eyebrow": "Share the Moment", "alb.title": "Shared Album", "alb.sub": "Photos &amp; Memories", "alb.btn": "View Album", "rsvp.eyebrow": "Please Confirm Your Attendance", "rsvp.passes": "Passes", "rsvp.yes": "I'll be there", "rsvp.no": "I can't make it", "rsvp.btn": "Confirm Attendance", "rsvp.deadline": "Deadline &middot; May 15, 2027", "credit": "Designed by", "intro.text": "<span class=\"intro-drop\">T</span>here are dreams life gives us only once.\n        With a heart full of joy, the honor of your presence is requested\n        to join <strong>Abigail S&aacute;enz</strong> in the celebration of her Sweet 16\n        &mdash; the beginning of a new chapter filled with dreams and blessings.\n        Your presence will light up this very special night.", "gift.text": "Your presence is the most precious gift.<br>\n      If you wish to give me something, I lovingly share this option.", "gift.desc": "At the venue you will find a special box &mdash;<br>lovingly drop your envelope there.", "alb.text": "After the event, upload your photos and videos<br>\n        to the shared album. It will be our<br>\n        collective memory of this very special night.", "rsvp.title": "Your presence <em>means everything</em>", "rsvp.text": "Please confirm your attendance before<br>\n          <strong>May 15, 2027</strong>.<br>\n          I will be delighted to have you there.", "rsvp.names1": "Your full name", "rsvp.namesN": "Guest ", "rsvp.for": "This invitation is for ", "rsvp.sending": "Sending…", "rsvp.thanks": "Thank you! Your response has been recorded.", "rsvp.errNames": "Please write the name of each guest.", "rsvp.errChoice": "Please let me know whether you will attend.", "rsvp.errNet": "Your response could not be sent. Please try again.", "rsvp.closed": "The confirmation deadline has passed.", "rsvp.done": "Confirmed", "rsvp.update": "Update response", "rsvp.deadlineBtn": "Deadline passed", "rsvp.closedMsg": "The deadline to confirm attendance has passed.", "rsvp.pickOne": "Please select whether you will attend.", "rsvp.atLeastOne": "Please write at least one name.", "rsvp.sendingBtn": "Sending…", "rsvp.already.yes": "Your attendance is already confirmed! You can update your response.", "rsvp.already.no": "We have you down as unable to attend. You can change your response.", "rsvp.ok.yes": "Your attendance has been confirmed! See you soon.", "rsvp.ok.no": "We have noted that you cannot attend. Thank you for letting us know!", "rsvp.neterr": "Connection error. Please try again."};
   var ES = {};                       // el español es lo que ya está escrito en el HTML
   var lang = 'es', captured = false;
 
